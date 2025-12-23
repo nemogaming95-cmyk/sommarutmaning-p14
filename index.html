@@ -5,26 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sommarutmaning P14</title>
   <style>
-    :root{
-      --bg:#0b1020;
-      --card:#121a33;
-      --card2:#0f1730;
-      --text:#eef2ff;
-      --muted:#b9c0dd;
-      --border:rgba(255,255,255,.10);
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
 
-      /* Theme colors (replace with your exact attachment colors if you have HEX) */
-      --kondition:#34d399;  /* green */
-      --fintar:#60a5fa;     /* blue */
-      --snabbhet:#f59e0b;   /* amber */
-      --kast:#f472b6;       /* pink */
+        :root{
+      /* Brand palette */
+      --primary:#39268C;   /* purple */
+      --accent:#FF9C16;    /* orange */
+      --danger:#FC1515;    /* red */
+      --white:#FFFFFF;
+      --black:#000000;
 
-      --danger:#fb7185;
-      --ok:#22c55e;
+      /* UI surfaces */
+      --bg:#FFFFFF;
+      --card:#FFFFFF;
+      --card2:#F6F4FF; /* very light purple tint */
+      --text:#000000;
+      --muted:rgba(0,0,0,.65);
+      --border:rgba(0,0,0,.12);
+      --shadow: 0 10px 30px rgba(57,38,140,.14);
+
+      /* Category accents (kept within palette) */
+      --kondition: var(--primary);
+      --fintar: var(--accent);
+      --snabbhet: var(--danger);
+      --kast: var(--black);
+
+      --ok: var(--primary);
     }
-
-    *{box-sizing:border-box}
+*{box-sizing:border-box}
     body{
       margin:0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -77,8 +84,9 @@
     button:hover{ background: rgba(255,255,255,.10); }
     button:active{ transform: translateY(1px); }
     .danger{
-      border-color: rgba(251,113,133,.45);
-      background: rgba(251,113,133,.10);
+      border-color: rgba(252,21,21,.55);
+      background: rgba(252,21,21,.10);
+      color: var(--black);
     }
 
     main{
@@ -160,7 +168,7 @@
     }
 
     .card{
-      background: rgba(255,255,255,.04);
+      background: var(--card);
       border:1px solid var(--border);
       border-radius:18px;
       box-shadow: var(--shadow);
@@ -234,8 +242,9 @@
       flex-shrink:0;
     }
     .primary{
-      background: rgba(34,197,94,.14);
-      border-color: rgba(34,197,94,.35);
+      background: rgba(57,38,140,.12);
+      border-color: rgba(57,38,140,.38);
+      color: var(--black);
     }
     .doneBadge{
       font-size:12px;
@@ -295,17 +304,23 @@
       display:none;
       box-shadow: var(--shadow);
     }
+  
+    .btnLarge.primary{ background: var(--primary); border-color: rgba(0,0,0,.0); color: var(--white); }
+    .smallBtn.primary{ background: var(--primary); border-color: rgba(0,0,0,0); color: var(--white); }
+    .smallBtn.primary:active{ transform: translateY(1px); }
+    .doneBadge{ background: rgba(255,156,22,.18); border: 1px solid rgba(255,156,22,.45); color: var(--black); }
+
   </style>
 </head>
 <body>
   <header>
     <div class="titleRow">
       <div>
-        <h1>Sommarutmaning P14</h1>
-        <div class="sub">Bocka av uppgifter • Score sparas i webbläsaren • Du kan nollställa när som helst</div>
+        <h1>Träningsappen för just dig</h1>
+        <div class="sub">Kruxa av uppgifter för att samla poäng •  Du kan nollställa när som helst via knappen nedan</div>
       </div>
       <div class="topActions">
-        <button id="resetBtn" class="danger">Reset progress</button>
+        <button id="resetBtn" class="danger">Nollställ</button>
       </div>
     </div>
 
@@ -313,7 +328,7 @@
       <div class="statCard">
         <div class="score">
           <div class="scoreBig" id="scoreBig">0</div>
-          <div class="scoreSmall">/ <span id="scoreTotal">12</span> klara</div>
+          <div class="scoreSmall">/ <span id="scoreTotal">12</span> poäng</div>
         </div>
         <div class="miniBars" id="miniBars"></div>
       </div>
@@ -325,7 +340,7 @@
       <div class="card">
         <div class="cardHeader">
           <h2>Övningar</h2>
-          <div class="sub" style="margin:0">Tryck “Markera klar” när du gjort den.</div>
+          <div class="sub" style="margin:0">Tryck “Markera klar” när du gjort övningen.</div>
         </div>
         <div class="section" id="exerciseList"></div>
       </div>
@@ -335,10 +350,10 @@
       <div class="card">
         <div class="cardHeader">
           <h2>Nästa rekommendation</h2>
-          <button id="dismissRecBtn" class="smallBtn">Dismiss</button>
+          <button id="dismissRecBtn" class="smallBtn">Förkasta</button>
         </div>
         <div class="section">
-          <div class="muted">När du klarar en övning föreslår appen två nästa. Du kan alltid välja fritt.</div>
+          <div class="muted">När du klarar en övning föreslår appen två nya Du kan alltid välja fritt.</div>
           <div id="recBox"></div>
         </div>
       </div>
@@ -349,8 +364,7 @@
         </div>
         <div class="section">
           <div class="muted">
-            Snabbhet och fintar kräver fokus. Håll övningar korta men intensiva.
-            Vill du ha en “delningslänk” eller “coach-läge” senare? Det är en enkel nästa förbättring.
+            Kom ihåg att ha fokus på bra teknik innan du ökar hastigheten. Man tränar teknik, styrka och snabbhet. Snabbhet är en kombination av hela din kropps förmågor och att öka snabbhet kräver att man även pressar sin hjärna att styra kroppen snabbare.
           </div>
         </div>
       </div>
@@ -360,6 +374,7 @@
   <div class="toast" id="toast"></div>
 
 <script>
+
 /**
  * Data extracted from user PDF (12 tasks, 4 themes). Source: 2025_Sommarutmaning_P14.pdf
  * - TEMA 1: KONDITION (4 tasks)
@@ -379,9 +394,9 @@ const THEMES = [
 const EXERCISES = [
   // TEMA 1: KONDITION
   { id:"k1", theme:"kondition", title:"Höga grodhopp", desc:"3×1 minut, 3 gånger under en vecka. Fokus: hoppa explosivt (snabbt).", points:1 },
-  { id:"k2", theme:"kondition", title:"5× 25 min lenkki", desc:"5 st 25-minuters lenkkin (ca 3 km).", points:1 },
+  { id:"k2", theme:"kondition", title:"5× 25 min lenkki", desc:"5 st 25-minuters lenkkin (ca 3 km).", points:3 },
   { id:"k3", theme:"kondition", title:"Pushups", desc:"3×1 minut, 3 gånger under en vecka. Kom ihåg: nedre ryggen ska inte svacka.", points:1 },
-  { id:"k4", theme:"kondition", title:"Plankan", desc:"5× 90 sekunder.", points:1 },
+  { id:"k4", theme:"kondition", title:"Plankan", desc:"5× 90 sekunder, 3 gånger under en vecka. Kom ihåg: nedre ryggen ska inte svacka.", points:1 },
 
   // TEMA 2: FINTAR (15 min/övning)
   { id:"f1", theme:"fintar", title:"Fint och förbi till höger", desc:"Träningstid 15 min. Fokus: tempoväxling, sista steget långt framåt.", link:"https://youtu.be/hBZFyDOZw8I", points:1 },
@@ -389,11 +404,11 @@ const EXERCISES = [
   { id:"f3", theme:"fintar", title:"Snurrfint", desc:"Träningstid 15 min. Fokus: tempoväxling, sista steget långt framåt.", link:"https://youtu.be/aiSao8TgWL8", points:1 },
 
   // TEMA 3: SNABBHET
-  { id:"s1", theme:"snabbhet", title:"Lyktstolpe-accelerationer", desc:"På promenad: vid varje lyktstolpe accelerera till max (15–20 gånger). Luta framåt, händer fram/bak.", points:1 },
-  { id:"s2", theme:"snabbhet", title:"Explosiva jämfotahopp", desc:"4×15 meter. Starta med ca 90° eller mindre knävinkel. Explosivt.", points:1 },
+  { id:"s1", theme:"snabbhet", title:"Lyktstolpe-accelerationer", desc:"På promenad: varje gång su passerar en lyktstolpe accelerera till max hastighet (15–20 gånger). Luta framåt under accelerationen och arbeta även med händerna.", points:1 },
+  { id:"s2", theme:"snabbhet", title:"Explosiva jämfotahopp", desc:"4×15 meter. Starta med ca 90° eller mindre knävinkel. Explosivt. 3 gånger under en vecka", points:1 },
 
   // TEMA 4: KAST
-  { id:"ka1", theme:"kast", title:"200 hårda kast (pingis/tennisboll)", desc:"Armen högt, armbågen fortsätter upp från axeln. Fokus: kroppsrotation, rätt fot fram.", points:1 },
+  { id:"ka1", theme:"kast", title:"200 hårda kast (med t.ex. pingis/tennisboll)", desc:"Armen högt, armbågen fortsätter upp från axeln. Fokus: kroppsrotation, rätt fot fram.", points:1 },
   { id:"ka2", theme:"kast", title:"Kastutmaning: välta flaskor", desc:"7 koner/flaskor i rad (0,5 m mellan). Kasta från ca 7 m, 7 gånger. Försök välta alla.", points:1 },
   { id:"ka3", theme:"kast", title:"Fotbollskast mot vägg (2 händer)", desc:"40 st per gång. Håll bollen högt som i handboll, aktivera ryggmuskler.", points:1 },
 ];
@@ -427,12 +442,12 @@ const elRecBox = document.getElementById("recBox");
 const elToast = document.getElementById("toast");
 
 document.getElementById("resetBtn").addEventListener("click", () => {
-  const ok = confirm("Resetta allt? Detta tar bort alla bockade övningar och score.");
+  const ok = confirm("Nollställ allt? Detta tar bort alla utförda övningar och poäng.");
   if(!ok) return;
   state = { completed:{}, lastCompletedId:null, recDismissed:true };
   saveState();
   renderAll();
-  toast("Progress resettad ✅");
+  toast("Nollställningen klar ✅");
 });
 
 document.getElementById("dismissRecBtn").addEventListener("click", () => {
@@ -451,16 +466,17 @@ function themeColor(themeId){
 
 function counts(){
   const completedIds = Object.keys(state.completed).filter(id => state.completed[id]);
-  const total = EXERCISES.length;
-  const done = completedIds.length;
 
-  const perTheme = {};
-  for(const t of THEMES) perTheme[t.id] = 0;
-  for(const id of completedIds){
-    const ex = EXERCISES.find(e=>e.id===id);
-    if(ex) perTheme[ex.theme] += 1;
+  const totalPoints = EXERCISES.reduce((s,e)=>s + (e.points ?? 1), 0);
+  const donePoints  = EXERCISES.reduce((s,e)=>s + (state.completed[e.id] ? (e.points ?? 1) : 0), 0);
+
+  const perThemePoints = {};
+  for(const t of THEMES) perThemePoints[t.id] = 0;
+  for(const e of EXERCISES){
+    if(state.completed[e.id]) perThemePoints[e.theme] += (e.points ?? 1);
   }
-  return { total, done, perTheme };
+
+  return { totalPoints, donePoints, perThemePoints };
 }
 
 /**
@@ -506,9 +522,9 @@ function toast(msg){
 }
 
 function renderStats(){
-  const { total, done, perTheme } = counts();
-  elScoreBig.textContent = done;
-  elScoreTotal.textContent = total;
+  const { totalPoints, donePoints, perThemePoints } = counts();
+  elScoreBig.textContent = donePoints;
+  elScoreTotal.textContent = totalPoints;
 
   elMiniBars.innerHTML = "";
   for(const t of THEMES){
@@ -518,8 +534,11 @@ function renderStats(){
     dot.className = "dot";
     dot.style.background = themeColor(t.id);
 
+    const themeTotalPts = EXERCISES.filter(e=>e.theme===t.id).reduce((s,e)=>s + (e.points ?? 1), 0);
+    const themeDonePts  = perThemePoints[t.id] ?? 0;
+
     const txt = document.createElement("div");
-    txt.textContent = `${t.name}: ${perTheme[t.id]}/${EXERCISES.filter(e=>e.theme===t.id).length}`;
+    txt.textContent = `${t.name}: ${themeDonePts}/${themeTotalPts} p`;
     pill.append(dot, txt);
     elMiniBars.appendChild(pill);
   }
@@ -558,9 +577,9 @@ function renderExercises(){
     const small = document.createElement("div");
     small.className = "sub";
     small.style.margin = "0";
-    const totalTheme = EXERCISES.filter(e=>e.theme===t.id).length;
-    const doneTheme = EXERCISES.filter(e=>e.theme===t.id && state.completed[e.id]).length;
-    small.textContent = `${doneTheme}/${totalTheme}`;
+    const totalThemePts = EXERCISES.filter(e=>e.theme===t.id).reduce((s,e)=>s + (e.points ?? 1), 0);
+    const doneThemePts = EXERCISES.filter(e=>e.theme===t.id && state.completed[e.id]).reduce((s,e)=>s + (e.points ?? 1), 0);
+    small.textContent = `${doneThemePts}/${totalThemePts} p`;
 
     header.append(h, small);
     elList.appendChild(header);
@@ -579,7 +598,7 @@ function renderExercises(){
 
       const meta = document.createElement("p");
       meta.className = "exMeta";
-      meta.textContent = ex.desc;
+      meta.textContent = `${ex.desc} • ${ex.points ?? 1} poäng`;
 
       left.append(exTitle, meta);
 
@@ -589,7 +608,7 @@ function renderExercises(){
       const tag = document.createElement("div");
       tag.className = "tag";
       tag.style.borderColor = "rgba(255,255,255,.18)";
-      tag.style.background = "rgba(255,255,255,.06)";
+      tag.style.background = "rgba(57,38,140,.10)";
       tag.textContent = t.name;
       tagRow.appendChild(tag);
 
@@ -718,6 +737,7 @@ function renderAll(){
 }
 
 renderAll();
+
 </script>
 </body>
 </html>
